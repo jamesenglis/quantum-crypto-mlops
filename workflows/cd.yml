@@ -1,0 +1,37 @@
+name: Quantum Crypto CD
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements/base.txt
+
+    - name: Run comprehensive tests
+      run: |
+        python test_complete_system.py
+
+    - name: Create release package
+      run: |
+        zip -r quantum-crypto-mlops.zip . -x "*.git*" "venv/*" "__pycache__/*"
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: quantum-crypto-package
+        path: quantum-crypto-mlops.zip

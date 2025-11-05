@@ -1,0 +1,24 @@
+# Quantum Cryptography MLOps Configuration
+
+quantum:
+  key_length: 256
+  protocols:
+    - bb84
+    - e91
+  qber_threshold: 0.11
+
+ml:
+  model:
+    contamination: 0.1
+    n_samples: 1000
+  training:
+    test_size: 0.2
+    random_state: 42
+
+encryption:
+  security_parameter: 128
+  hash_algorithm: sha256
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
